@@ -1,0 +1,610 @@
+{
+ "topics": [
+  {
+   "id": "heere",
+   "titel": "Stehende Heere und internationales Gericht (Standard)",
+   "beschluss1": {
+    "kurz": "Stehende Heere abschaffen",
+    "antrag": "Die Freistaaten lösen binnen 15 Jahren ihre stehenden Heere auf. An ihre Stelle treten Katastrophenschutz, Cyberabwehr und zivile Grenzsicherung.",
+    "lage": "Seit Jahren steigen die Rüstungsausgaben, gleichzeitig fehlt Geld für Schulen und Katastrophenschutz. Kein Freistaat will als erster abrüsten."
+   },
+   "beschluss2": {
+    "kurz": "Bindendes internationales Gericht",
+    "antrag": "Ein Internationales Gericht der Freistaaten entscheidet Streitfälle zwischen Staaten mit bindender Wirkung. Urteile werden durch gemeinsame Sanktionen durchgesetzt.",
+    "lage": "Grenz- und Handelsstreitigkeiten werden bisher durch Verhandlungen und Drohungen gelöst. Ein Gericht gibt es nur als Vermittler ohne Durchsetzungsmacht."
+   },
+   "schools": {
+    "K": {
+     "name": "Kantianer",
+     "band": "blaues Band",
+     "votes": [
+      true,
+      false
+     ],
+     "b1": [
+      "Stehende Heere müssen verschwinden.",
+      "Soldaten werden zum bloßen Mittel, und ein Heer treibt das Wettrüsten an."
+     ],
+     "b2": [
+      "Ein Gericht mit Zwang ist abzulehnen.",
+      "Staaten sind frei. Frieden soll aus einem freiwilligen Bund wachsen, nicht aus Befehl."
+     ],
+     "auftrag": "Überzeuge die Neutralen mit Kants Prinzipien: Gilt das für alle? Behandelt es Menschen auch als Zweck?",
+     "opener": "»Gilt diese Regel für alle – auch für unsere Gegner?«"
+    },
+    "T": {
+     "name": "Tugendethiker",
+     "band": "grünes Band",
+     "votes": [
+      true,
+      true
+     ],
+     "b1": [
+      "Tapferkeit zeigt sich im Ernstfall, nicht in dauernder Aufrüstung.",
+      "Tugend liegt in der Mitte. Hochrüstung ist Übermaß und erzeugt Angst und Misstrauen."
+     ],
+     "b2": [
+      "Ein Gericht verkörpert Gerechtigkeit.",
+      "Unparteiische, weise Richter lösen Streit besser als Gewalt und gewöhnen Staaten an Respekt."
+     ],
+     "auftrag": "Überzeuge die Neutralen mit Maß, Gerechtigkeit und dem guten Leben der Bürger.",
+     "opener": "»Wo liegt hier das rechte Maß – zwischen zu wenig und zu viel?«"
+    },
+    "U": {
+     "name": "Utilitaristen",
+     "band": "gelbes Band",
+     "votes": [
+      false,
+      true
+     ],
+     "b1": [
+      "Wer abrüstet, riskiert mehr Leid.",
+      "Ein Heer wirkt wie eine Versicherung. Abschreckung kann Kriege verhindern und das Gesamtleid mindern."
+     ],
+     "b2": [
+      "Ein bindendes Gericht senkt das Gesamtleid.",
+      "Es kostet wenig und verhindert Kriege. Schon ein verhinderter Krieg macht es lohnend."
+     ],
+     "auftrag": "Überzeuge die Neutralen mit der Frage: Was bringt dem größten Teil der Menschen das meiste Glück und das wenigste Leid?",
+     "opener": "»Rechnen wir nach: Wem nützt es, wem schadet es – und wie viele sind es?«"
+    },
+    "R": {
+     "name": "Realisten",
+     "band": "rotes Band",
+     "votes": [
+      false,
+      false
+     ],
+     "b1": [
+      "Sicherheit gibt es nur durch eigene Stärke.",
+      "Zwischen Staaten gibt es keine Macht, die alle im Zaum hält. Versprechen ohne Macht sind nur Worte."
+     ],
+     "b2": [
+      "Ein Gericht ohne Macht ist wertlos, mit Macht dient es den Starken.",
+      "Mächtige ignorieren Urteile oder steuern das Gericht. Souveränität gibt man nicht ab."
+     ],
+     "auftrag": "Überzeuge die Neutralen mit der Frage: Wer schützt uns, wenn es hart auf hart kommt?",
+     "opener": "»Schöne Worte – aber wer setzt sie durch, wenn es ernst wird?«"
+    }
+   }
+  }
+ ],
+ "schoolFigures": {
+  "K": [
+   {
+    "key": "K1",
+    "name": "Dr. Mathilde Reinhold",
+    "sub": "52 · Verfassungsrichterin · Freistaat Nordhafen",
+    "bio": "Kommt grundsätzlich fünf Minuten zu früh und hat noch nie eine Verabredung verpasst. Trägt die Taschenuhr ihrer Großmutter, trinkt Kaffee nur schwarz und nur um 15 Uhr. In ihrem Notizbuch steht auf Seite 1: »Regeln, die für alle gelten.« Sie hat aus Prinzip noch nie gelogen – auch nicht beim Pokern, deshalb spielt sie nicht mehr."
+   },
+   {
+    "key": "K2",
+    "name": "Konrad Wilhelmi",
+    "sub": "34 · Ethik- und Lateinlehrer · Freistaat Elbmark",
+    "bio": "Hat im Garten einen Gartenzwerg namens »Imperativ«. Lügt nicht, auch nicht bei Überraschungspartys – seit ihm eine ausgerichtet wurde, sagt er bei Geburtstagen einfach nichts. Er korrigiert Rechtschreibfehler auf Plakaten mit einem roten Stift, den er immer dabeihat. Sein Lieblingswort: »Pflicht«. Sein zweites: »Pünktlich«."
+   },
+   {
+    "key": "K3",
+    "name": "Greta Aurich",
+    "sub": "19 · Philosophiestudentin · Freistaat Weserland",
+    "bio": "Liest Kant im Original, im Zug, mit Bleistift und drei Wecker-Apps. Ihre Turnschuhe tragen die Aufschrift »Sapere aude«. Geht jeden Tag um Punkt 15:30 Uhr dieselbe Runde um den Block – die Nachbarn stellen angeblich ihre Uhren danach. Sie nimmt Streit ernst, aber nie persönlich, und wird nur bei Wanderkarten ungeduldig."
+   },
+   {
+    "key": "K4",
+    "name": "Dr. Ilse Wendland",
+    "sub": "47 · Rechtsphilosophin · Freistaat Oderland",
+    "bio": "Prüft jede Regel zweimal: Gilt sie für alle? Trägt immer zwei Stifte, damit nie jemand ohne schreiben muss."
+   },
+   {
+    "key": "K5",
+    "name": "Paul Reuter",
+    "sub": "29 · Archivar · Freistaat Moorbek",
+    "bio": "Hat einen Kalender, in dem nie etwas durchgestrichen ist. Sagt, was er denkt – freundlich, aber ohne Umwege."
+   }
+  ],
+  "T": [
+   {
+    "key": "T1",
+    "name": "Aurelia Kostas",
+    "sub": "61 · Olivenbäuerin und Bürgermeisterin · Freistaat Südkap",
+    "bio": "Isst nie die zweite Portion, höchstens die anderthalbte. Backt Brot für das ganze Dorf und glaubt, man lerne Tugend wie Fahrradfahren: durch Üben und Hinfallen. Ihr Esel heißt Aristoteles. Sie hat in 20 Jahren als Bürgermeisterin nie eine Sitzung länger als 90 Minuten laufen lassen."
+   },
+   {
+    "key": "T2",
+    "name": "Benedikt Haller",
+    "sub": "45 · Bergführer · Freistaat Hochalm",
+    "bio": "Hat 17-mal 200 Meter unter dem Gipfel umgedreht, weil das Wetter schlecht wurde, und bereut keinen einzigen Abbruch. Für ihn ist Mut etwas anderes als Leichtsinn. Sammelt Murmeln aus aller Welt in einem Marmeladenglas, singt beim Wandern falsch, aber laut, und kocht für jede Gruppe Linsensuppe."
+   },
+   {
+    "key": "T3",
+    "name": "Selma Okonkwo-Brandt",
+    "sub": "28 · Streitschlichterin und Hebamme · Freistaat Hansering",
+    "bio": "Ihr Wohnzimmer hat ein Sofa »für beide Seiten« und einen Teekessel mit drei Tassen. Sie hat schon Nachbarn versöhnt, die zwölf Jahre nicht miteinander sprachen. Strickt Socken in Regenbogenfarben für jedes Baby, bei dem sie dabei war. Ihr Satz: »Es gibt immer eine Mitte – man muss sie nur suchen.«"
+   },
+   {
+    "key": "T4",
+    "name": "Fenja Lorenz",
+    "sub": "33 · Köchin und Gemeinderätin · Freistaat Dünenland",
+    "bio": "Würzt nie zu viel, nie zu wenig. Glaubt, dass man Tugend am Küchentisch lernt, nicht im Hörsaal."
+   },
+   {
+    "key": "T5",
+    "name": "Anselm Roth",
+    "sub": "55 · Schiedsmann · Freistaat Talgrund",
+    "bio": "Beginnt jede Schlichtung mit Tee. Sein Grundsatz: Nicht zu viel, nicht zu wenig, und immer fair."
+   }
+  ],
+  "U": [
+   {
+    "key": "U1",
+    "name": "Prof. Linus Ferber",
+    "sub": "38 · Volkswirt · Freistaat Rheinau",
+    "bio": "Plant sogar den Urlaub in einer Tabelle mit »Glückspunkten« pro Tag. Verspätet sich nie, weil er Staus einplant, hat aber einmal einen ganzen Abend diskutiert, welches Restaurant den größten Gesamtnutzen für sechs Personen bringt. Zählt gern: Schritte, Tassen Tee, Fehler anderer. Seine Katze heißt »Bentham«."
+   },
+   {
+    "key": "U2",
+    "name": "Dr. Mira Tannhäuser",
+    "sub": "41 · Notärztin · Freistaat Lagunia",
+    "bio": "Entscheidet im Einsatz in Sekunden, wer zuerst Hilfe braucht – im Alltag aber nie, was sie anzieht, deshalb besitzt sie elf Paar gleiche Socken. Trinkt Kaffee im Stehen und isst nie warm. Auf ihrem Spind klebt: »Wenn du nur einen retten kannst, rette viele.« Sie sagt, das sei kein Zynismus, sondern Rechnen mit Herz."
+   },
+   {
+    "key": "U3",
+    "name": "Jonas Pfeifer",
+    "sub": "23 · Gründer einer Spenden-App · Freistaat Tiefenfeld",
+    "bio": "Gibt zehn Prozent seines Einkommens weg und trägt seit zwei Jahren denselben grauen Pullover (es sind acht identische). Sein Hund heißt »Mill« und bekommt täglich die effizienteste Gassirunde. Er isst nur, was satt macht und wenig kostet, und erklärt gern, dass man mit 50 Euro weltweit mehr bewirken kann als mit Blumen."
+   },
+   {
+    "key": "U4",
+    "name": "Dr. Yara Eilers",
+    "sub": "36 · Gesundheitsökonomin · Freistaat Sundau",
+    "bio": "Rechnet in Lebensjahren statt in Euro. Fragt bei jedem Vorschlag: Wer hat wie viel davon?"
+   },
+   {
+    "key": "U5",
+    "name": "Tim Brückner",
+    "sub": "25 · Datenanalyst · Freistaat Kaltmoor",
+    "bio": "Hat für jede Entscheidung ein Diagramm. Sein Lieblingswort: Gesamtnutzen."
+   }
+  ],
+  "R": [
+   {
+    "key": "R1",
+    "name": "General a. D. Viktor Hallström",
+    "sub": "67 · Sicherheitsberater · Freistaat Nordmark",
+    "bio": "Schließt jede Tür doppelt ab und hat ein Fahrradschloss am Kühlschrank (»wegen der Kinder, die längst erwachsen sind«). Spielt Schach gegen sich selbst und gewinnt immer. Trägt immer einen Kompass bei sich, auch im Aufzug. Er sagt: »Ich bin kein Pessimist – ich habe nur ein gutes Gedächtnis.«"
+   },
+   {
+    "key": "R2",
+    "name": "Katharina Brandl",
+    "sub": "49 · Diplomatin · Freistaat Rheinwacht",
+    "bio": "Hat in vierzig Verhandlungen nie als Erste geblinzelt. Ihr Pokerface ist berühmt, ihr Lächeln gefürchtet. Sammelt Schachfiguren aus aller Welt, aber nur die Bauern – »die entscheiden Partien«. Sie sagt nie »Nein«, sondern »Das sehen wir dann«, und wartet dann."
+   },
+   {
+    "key": "R3",
+    "name": "Marek Lindner",
+    "sub": "31 · Spediteur und Hobbysegler · Freistaat Seehafen",
+    "bio": "Sichert sein Lager mit drei Schlössern und seine Verträge mit vier Seiten Kleingedrucktem. »Vertrauen ist gut, Vertragsstrafe ist besser.« Segelt am liebsten bei Sturm, weil man dann merkt, wer wirklich etwas kann. Hat auf seinem Boot eine Rettungsinsel mehr, als vorgeschrieben ist."
+   },
+   {
+    "key": "R4",
+    "name": "Oberst a. D. Irene Falk",
+    "sub": "58 · Strategieberaterin · Freistaat Grenzmark",
+    "bio": "Plant immer den schlechtesten Fall mit. Glaubt Versprechen erst, wenn jemand dafür haftet."
+   },
+   {
+    "key": "R5",
+    "name": "Lasse Kruse",
+    "sub": "40 · Zollbeamter · Freistaat Hafenbruck",
+    "bio": "Kontrolliert zweimal und vertraut einmal. Sagt: Wer nicht kontrolliert, hat keine Wahl."
+   }
+  ]
+ },
+ "neutralFigures": [
+  {
+   "key": "P1a",
+   "team": "P1",
+   "kind": "phil",
+   "name": "Immanuel Kant",
+   "sub": "Philosoph · 1724–1804 · Professor in Königsberg",
+   "value": null,
+   "bio": "Du spielst die historische Person. Kant verließ Königsberg sein Leben lang kaum, spazierte so pünktlich, dass die Nachbarn angeblich ihre Uhren nach ihm stellten, und lud mittags 3 bis 9 Gäste ein – »nicht weniger als die Grazien, nicht mehr als die Musen«. Er schrieb über Vernunft, Pflicht und den ewigen Frieden."
+  },
+  {
+   "key": "P1b",
+   "team": "P1",
+   "kind": "del",
+   "name": "Tilda Brenner",
+   "sub": "36 · Feuerwehrfrau · Freistaat Küstenland",
+   "value": "Sicherheit",
+   "bio": "Kann in 90 Sekunden eine Leiter aufstellen und einen Pfannkuchen wenden. Trägt einen kleinen Löschzwerg am Schlüsselbund. Vor jedem Urlaub prüft sie zweimal die Notausgänge – und sagt, das sei kein Misstrauen, sondern Erfahrung. Singt unter der Dusche Feuerwehrlieder."
+  },
+  {
+   "key": "P2a",
+   "team": "P2",
+   "kind": "phil",
+   "name": "Aristoteles",
+   "sub": "Philosoph · 384–322 v. Chr. · Schüler Platons",
+   "value": null,
+   "bio": "Du spielst die historische Person. Aristoteles war Lehrer des jungen Alexander (später »der Große«) und unterrichtete beim Umhergehen im Lykeion – seine Schüler hießen »Peripatetiker«, die Umherwandelnden. Er schrieb über fast alles: Ethik, Politik, Tiere, Sterne, Dichtung."
+  },
+  {
+   "key": "P2b",
+   "team": "P2",
+   "kind": "del",
+   "name": "Emil Sørensen",
+   "sub": "26 · Fotograf und Reiseblogger · Freistaat Fjordau",
+   "value": "Freiheit",
+   "bio": "Reist mit einem Rucksack und hat noch nie einen Terminkalender besessen – Treffen merkt er sich »nach Gefühl«. Hat in 14 Ländern gewohnt und isst überall zuerst das, was die Einheimischen essen. Schläft am liebsten draußen. Sein Motto: »Wer nicht gehen kann, wohin er will, ist nicht frei.«"
+  },
+  {
+   "key": "P3a",
+   "team": "P3",
+   "kind": "phil",
+   "name": "John Stuart Mill",
+   "sub": "Philosoph · 1806–1873 · Abgeordneter",
+   "value": null,
+   "bio": "Du spielst die historische Person. Mill lernte schon als Kind Altgriechisch (sein Vater unterrichtete ihn), arbeitete in der Ostindien-Kompanie und saß später im Unterhaus. Als Abgeordneter trat er früh für das Frauenwahlrecht ein. Er schrieb »Über die Freiheit« und »Utilitarismus«."
+  },
+  {
+   "key": "P3b",
+   "team": "P3",
+   "kind": "del",
+   "name": "Hanne Rosenthal",
+   "sub": "58 · Bibliothekarin und Schöffin · Freistaat Landau",
+   "value": "Gerechtigkeit",
+   "bio": "Ordnet Bücher heimlich nach ihrer Lieblingsfarbe, wenn niemand hinsieht, und achtet im Gericht darauf, dass alle gleich lange sprechen dürfen – mit einer Sanduhr. Hat noch nie einen Rechtsstreit verloren, weil sie selbst nie einen angefangen hat. Trinkt Pfefferminztee aus einer Tasse mit Sprung."
+  },
+  {
+   "key": "P4a",
+   "team": "P4",
+   "kind": "phil",
+   "name": "Thomas Hobbes",
+   "sub": "Philosoph · 1588–1679 · wurde 91 Jahre alt",
+   "value": null,
+   "bio": "Du spielst die historische Person. Hobbes' Mutter brachte ihn zur Welt, als England sich vor der spanischen Armada fürchtete – er sagte später, Angst und er seien Zwillinge gewesen. Sein Buch »Leviathan« (1651) beschreibt den Staat als Schutzmacht, ohne die Menschen im Krieg aller gegen alle leben."
+  },
+  {
+   "key": "P4b",
+   "team": "P4",
+   "kind": "del",
+   "name": "Oskar Mittelstedt",
+   "sub": "44 · Bäckermeister · Freistaat Mühlenau",
+   "value": "Wohlstand",
+   "bio": "Hat drei Filialen, 14 Mitarbeiter und sechs Brotsorten, von denen er fünf selbst nie essen würde. Steht um 3 Uhr morgens auf und rechnet beim Teigkneten Preise im Kopf. Spendet an jedem Freitag das unverkaufte Brot. Sein Satz: »Wer satt ist und Arbeit hat, macht keinen Krieg.«"
+  },
+  {
+   "key": "P5a",
+   "team": "P5",
+   "kind": "del",
+   "name": "Doris Kaiser",
+   "sub": "63 · Hausmeisterin und Gemeinderätin · Freistaat Eisenach-Süd",
+   "value": "Sicherheit",
+   "bio": "Trägt 40 Schlüssel an einem Bund und weiß zu jedem, welche Tür er öffnet. Kontrolliert Rauchmelder zum Spaß, backt Streuselkuchen für die ganze Straße und hat noch nie einen Schlüssel verloren. Ihr Wohnzimmer hat drei Notausgangsschilder, »für den Fall«."
+  },
+  {
+   "key": "P5b",
+   "team": "P5",
+   "kind": "del",
+   "name": "Yusuf Demir",
+   "sub": "29 · Straßenmusiker und Aktivist · Freistaat Zwischenmeer",
+   "value": "Freiheit",
+   "bio": "Spielt Gitarre an Bahnhöfen und hat nie einen Antrag ausgefüllt, ohne Rückfragen zu stellen. Nennt sich »freiwilliger Staatsbürger«. Nimmt Autostopp, lebt in einem umgebauten Bus und bringt jeden Streit auf ein Lied. Er glaubt: »Wer mich zwingt, macht mich nur stur.«"
+  },
+  {
+   "key": "P6a",
+   "team": "P6",
+   "kind": "del",
+   "name": "Nora Steinfeld",
+   "sub": "39 · Journalistin · Freistaat Altmark",
+   "value": "Gerechtigkeit",
+   "bio": "Hat eine eigene Rubrik: der »Fairness-Check«, in dem sie Behauptungen der Mächtigen nachrechnet. Arbeitet mit drei Notizbüchern in verschiedenen Farben, trinkt zu viel Kaffee und fragt nach, bis jemand rot wird. Ihr Lieblingssatz: »Und wer hat davon den Nachteil?«"
+  },
+  {
+   "key": "P6b",
+   "team": "P6",
+   "kind": "del",
+   "name": "Bertram Hoffmann",
+   "sub": "52 · Landwirt und Genossenschaftsvorsitzender · Freistaat Weidenland",
+   "value": "Wohlstand",
+   "bio": "Führt eine Genossenschaft mit 200 Höfen und kann jeden Milchpreis auswendig. Hat 14 Hühner mit Namen aus dem Telefonbuch. Redet langsam, wird aber schnell, wenn es ums Geld geht. Sein Satz: »Satte Nachbarn sind bessere Nachbarn.«"
+  }
+ ],
+ "neutralValues": {
+  "Sicherheit": "Macht dieser Beschluss uns und unsere Nachbarn sicherer – wenn es schiefgeht?",
+  "Freiheit": "Lässt dieser Beschluss Staaten und Menschen frei – oder bindet er sie?",
+  "Gerechtigkeit": "Ist das fair, für alle gleich und für Schwächere genauso gültig?",
+  "Wohlstand": "Was kostet der Beschluss, was bringt er – und wer trägt die Last?"
+ },
+ "philMinute": {
+  "Immanuel Kant": [
+   "Handle nur nach Regeln, die für alle gelten könnten, und behandle Menschen nie nur als Mittel.",
+   "Erkläre die zwei Prüffragen und sage, was sie für Heere und für ein Zwangsgericht bedeuten."
+  ],
+  "Aristoteles": [
+   "Das Gute liegt in der Mitte, Tugend entsteht durch Übung und gutes Zusammenleben.",
+   "Erkläre das rechte Maß bei Rüstung und die Rolle von Gerechtigkeit."
+  ],
+  "John Stuart Mill": [
+   "Gut ist, was das Glück der meisten mehrt und das Leid mindert.",
+   "Erkläre, wie man Nutzen und Schaden beider Beschlüsse abwägt."
+  ],
+  "Thomas Hobbes": [
+   "Ohne starke Macht herrscht Krieg aller gegen alle, nur ein mächtiger Staat schafft Frieden.",
+   "Erkläre, warum Misstrauen zwischen Staaten gefährlich ist und was Sicherheit braucht."
+  ]
+ },
+ "tables": {
+  "1": [
+   "K",
+   "T"
+  ],
+  "2": [
+   "U",
+   "R"
+  ],
+  "3": [
+   "K",
+   "U"
+  ],
+  "4": [
+   "T",
+   "R"
+  ],
+  "5": [
+   "K",
+   "R"
+  ],
+  "6": [
+   "T",
+   "U"
+  ]
+ },
+ "neutralAt": {
+  "1": {
+   "1": "P1",
+   "2": "P6",
+   "3": "P5"
+  },
+  "2": {
+   "1": "P2",
+   "2": "P1",
+   "3": "P6"
+  },
+  "3": {
+   "1": "P3",
+   "2": "P2",
+   "3": "P1"
+  },
+  "4": {
+   "1": "P4",
+   "2": "P3",
+   "3": "P2"
+  },
+  "5": {
+   "1": "P5",
+   "2": "P4",
+   "3": "P3"
+  },
+  "6": {
+   "1": "P6",
+   "2": "P5",
+   "3": "P4"
+  }
+ },
+ "schoolRoute": {
+  "K": {
+   "1": [
+    1,
+    3,
+    5
+   ],
+   "2": [
+    3,
+    5,
+    1
+   ],
+   "3": [
+    5,
+    1,
+    3
+   ]
+  },
+  "T": {
+   "1": [
+    1,
+    4,
+    6
+   ],
+   "2": [
+    4,
+    6,
+    1
+   ],
+   "3": [
+    6,
+    1,
+    4
+   ]
+  },
+  "U": {
+   "1": [
+    2,
+    3,
+    6
+   ],
+   "2": [
+    3,
+    6,
+    2
+   ],
+   "3": [
+    6,
+    2,
+    3
+   ]
+  },
+  "R": {
+   "1": [
+    2,
+    4,
+    5
+   ],
+   "2": [
+    4,
+    5,
+    2
+   ],
+   "3": [
+    5,
+    2,
+    4
+   ]
+  }
+ },
+ "stations": {
+  "1": {
+   "name": "Kants Leben und Königsberg",
+   "frage": "Welche Gewohnheit prägte Kants Alltag?"
+  },
+  "2": {
+   "name": "Aufklärung und Selbstdenken",
+   "frage": "Was bedeutet »Sapere aude« in einem Satz?"
+  },
+  "3": {
+   "name": "Kategorischer Imperativ",
+   "frage": "Wie prüft man, ob eine Regel für alle gelten könnte?"
+  },
+  "4": {
+   "name": "Zum ewigen Frieden",
+   "frage": "Welcher Präliminarartikel betrifft stehende Heere?"
+  },
+  "5": {
+   "name": "Recht, Staat und Freiheit",
+   "frage": "Warum ist Freiheit für Kant die Grundlage des Rechts?"
+  },
+  "6": {
+   "name": "Foyer / Sonderort",
+   "frage": "Welches Museumsobjekt passt zu dem Wort »Frieden«?"
+  }
+ },
+ "teams": {
+  "P1": [
+   "Philosoph Kant",
+   "Tilda Brenner"
+  ],
+  "P2": [
+   "Philosoph Aristoteles",
+   "Emil Sørensen"
+  ],
+  "P3": [
+   "Philosoph Mill",
+   "Hanne Rosenthal"
+  ],
+  "P4": [
+   "Philosoph Hobbes",
+   "Oskar Mittelstedt"
+  ],
+  "P5": [
+   "Doris Kaiser",
+   "Yusuf Demir"
+  ],
+  "P6": [
+   "Nora Steinfeld",
+   "Bertram Hoffmann"
+  ]
+ },
+ "prueffragen": [
+  "Könnte diese Regel für alle gelten?",
+  "Wird jemand nur als Mittel benutzt?",
+  "Könnte man sie öffentlich vertreten?"
+ ],
+ "tischablauf": [
+  "0:00 Alle stellen sich kurz in ihrer Figur vor.",
+  "0:30 Minutenpitch jedes Schulmitglieds (Runde 1: Beschluss 1, Runde 2: Beschluss 2, Runde 3: frei).",
+  "2:30 Die Neutralen stellen Fragen, die Schulen antworten.",
+  "4:00 Jeder nennt einen Satz zur Station."
+ ],
+ "notstand": {
+  "titel": "Eilmeldung",
+  "text": "Ein Linienflugzeug mit 150 Passagieren wurde über dem Freistaat Aurelia entführt. Die Entführer haben das Cockpit in ihrer Gewalt und fliegen auf die Hauptstadt zu, wo in einem Stadion 40 000 Menschen ein Fest feiern. In 12 Minuten erreicht die Maschine die Stadt. Ein Kampfjet ist in der Luft. Der Konvent soll diskutieren: Darf das Flugzeug abgeschossen werden?",
+  "ablauf": "Alle legen ihre Rollen ab und entscheiden nach ihrem Gewissen. Zwei Minuten stille Entscheidung, dann Plädoyers und offene Diskussion. Es gibt keine Abstimmung und keine Auflösung.",
+  "hinweis": "Zur Information: Das Bundesverfassungsgericht hat 2006 entschieden, dass der Abschuss eines von Entführern gesteuerten Passagierflugzeugs mit unbeteiligten Menschen an Bord mit der Menschenwürde nicht vereinbar ist (§ 14 Abs. 3 Luftsicherheitsgesetz wurde für nichtig erklärt)."
+ },
+ "versionen": {
+  "60": {
+   "rounds": 1,
+   "arrive": 4,
+   "round": 7,
+   "einzug": 2,
+   "deb": 8,
+   "marken": 3,
+   "vote": 3,
+   "notstand": 6,
+   "free": 8
+  },
+  "90": {
+   "rounds": 2,
+   "arrive": 5,
+   "round": 8,
+   "einzug": 3,
+   "deb": 10,
+   "marken": 3,
+   "vote": 4,
+   "notstand": 8,
+   "free": 12
+  },
+  "120": {
+   "rounds": 3,
+   "arrive": 5,
+   "round": 9,
+   "einzug": 4,
+   "deb": 12,
+   "marken": 4,
+   "vote": 5,
+   "notstand": 10,
+   "free": 15
+  },
+  "160": {
+   "rounds": 3,
+   "arrive": 6,
+   "round": 12,
+   "einzug": 5,
+   "deb": 15,
+   "marken": 5,
+   "vote": 5,
+   "notstand": 12,
+   "free": 20
+  },
+  "220": {
+   "rounds": 3,
+   "arrive": 8,
+   "round": 16,
+   "einzug": 6,
+   "deb": 20,
+   "marken": 6,
+   "vote": 6,
+   "notstand": 15,
+   "free": 30
+  }
+ }
+}

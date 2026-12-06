@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Die Versammlung</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1d2430;--mut:#667085;--line:#e3dfd3;--acc:#2d3b55;--K:#1F4E9C;--T:#2E7D32;--U:#F2C200;--R:#C62828;--ok:#2E7D32;--bad:#C62828}
+@media(prefers-color-scheme:dark){:root{--bg:#14181f;--card:#1e242e;--ink:#eef0f4;--mut:#9aa3b2;--line:#2c3441;--acc:#9db4e0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:16px 16px 90px}
+h1{font:700 26px/1.2 Georgia,"Times New Roman",serif;margin:8px 0 4px}
+h2{font:700 20px/1.25 Georgia,serif;margin:0 0 8px}
+h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:18px 0 6px}
+p{margin:6px 0}.mut{color:var(--mut)}.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar div{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+input,select{font:inherit;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input.code{font-size:30px;letter-spacing:.3em;text-align:center}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 16px;background:var(--acc);color:#fff;cursor:pointer}
+@media(prefers-color-scheme:dark){button{color:#14181f}}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.big{width:100%;padding:15px;font-size:17px}
+button:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.err{color:var(--bad);font-weight:600;margin:8px 0}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;color:#fff}
+.sK{background:var(--K)}.sT{background:var(--T)}.sU{background:var(--U);color:#222}.sR{background:var(--R)}.sN{background:#777}
+.band{height:8px;border-radius:99px;margin:-4px 0 10px}
+.timer{font:700 34px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1;background:transparent;color:var(--ink);border:1px solid var(--line);padding:9px 6px;font-size:14px}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media(prefers-color-scheme:dark){.tabs button.on{color:#14181f}}
+.qr{background:#fff;border-radius:12px;padding:6px;display:inline-block}
+.codebig{font:700 56px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em}
+.pl{display:flex;flex-wrap:wrap;gap:6px}.pl span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.pl span.off{opacity:.45}
+.vote{display:flex;gap:10px;margin:8px 0}.vote button{flex:1;background:transparent;color:var(--ink);border:2px solid var(--line);padding:16px;font-size:18px}
+.vote button.on.j{background:var(--ok);border-color:var(--ok);color:#fff}.vote button.on.n{background:var(--bad);border-color:var(--bad);color:#fff}
+.step{display:flex;align-items:center;gap:12px;margin:8px 0}.step b{flex:1}.step button{width:44px;padding:8px}.step .n{width:28px;text-align:center;font-size:20px;font-weight:700}
+.res{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:6px 0;font-weight:700;color:#fff;font-size:14px}.res i{display:flex;align-items:center;justify-content:center;font-style:normal}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+.ph{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:8px;font-size:14px;cursor:pointer}.ph.cur{background:var(--acc);color:#fff}.ph.done{opacity:.5}
+@media(prefers-color-scheme:dark){.ph.cur{color:#14181f}}
+.quote{border-left:4px solid var(--line);padding:2px 12px;margin:8px 0;font-style:italic}
+.big-b{font-size:clamp(28px,5vw,60px)}
+body.beamer{font-size:clamp(18px,2.2vw,30px)}body.beamer main{max-width:1400px}
+body.beamer .timer{font-size:clamp(60px,10vw,140px)}
+.hide{display:none}
+details summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="qr.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} } };
+const SCH = ['K','T','U','R'], SN = {K:'Kantianer',T:'Tugendethiker',U:'Utilitaristen',R:'Realisten'}, SB = {K:'blau',T:'grün',U:'gelb',R:'rot'};
+const q = new URLSearchParams(location.search);
+let mode = q.get('beamer') ? 'beamer' : (q.get('host') !== null || LS.get('vh_host')) && !q.get('r') ? 'host' : q.get('r') ? 'join' : 'home';
+if (q.get('player')) mode = 'player';
+let S = null, room = null, token = null, hostTok = null, es = null, err = '', info = null, tab = 'now', draft = {}, offset = 0;
+
+async function api(path, body){
+  const r = await fetch(path, body ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)} : {});
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Fehler'); return j;
+}
+function fmt(ms){ ms = Math.max(0, Math.round(ms/1000)); return Math.floor(ms/60) + ':' + String(ms%60).padStart(2,'0'); }
+function timerHtml(){
+  if (!S || !S.started) return '';
+  const left = S.paused ? S.paused : S.endsAt ? S.endsAt - (Date.now() + offset) : null;
+  if (left === null) return '';
+  return '<div class="timer' + (left < 60000 && !S.paused ? ' low' : '') + '" data-t>' + fmt(left) + (S.paused ? ' ⏸' : '') + '</div>';
+}
+setInterval(() => { const e = document.querySelector('[data-t]'); if (e && S && S.endsAt && !S.paused){ const l = S.endsAt - (Date.now() + offset); e.textContent = fmt(l); e.classList.toggle('low', l < 60000); } }, 500);
+
+async function load(){
+  try {
+    const u = mode === 'host' || (mode === 'beamer' && hostTok) ? '/api/state?room=' + room + '&host=' + hostTok : token ? '/api/state?room=' + room + '&token=' + token : '/api/state?room=' + room;
+    S = await api(u); offset = S.now - Date.now(); err = '';
+  } catch(e){
+    if (/Unbekannte Sitzung/.test(e.message)) { LS.del('vh_p_' + room); token = null; mode = 'home'; room = null; }
+    else if (/Raum nicht/.test(e.message)) { LS.del('vh_host'); hostTok = null; S = null; if (mode !== 'beamer') { mode = 'home'; } err = 'Dieser Raum existiert nicht mehr.'; }
+    else err = e.message;
+  }
+  render();
+}
+function connect(){
+  if (es) es.close();
+  if (!room) return;
+  es = new EventSource('/api/events?room=' + room);
+  es.onmessage = () => load();
+}
+setInterval(() => { if (room && mode !== 'home' && mode !== 'join') load(); }, 8000);
+
+const isTyping = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'SELECT'); };
+function render(){
+  if (isTyping() && mode !== 'player') return;
+  const el = $('#app'); document.body.classList.toggle('beamer', mode === 'beamer');
+  el.innerHTML = mode === 'home' ? vHome() : mode === 'join' ? vJoin() : mode === 'host' ? vHost() : mode === 'beamer' ? vBeamer() : vPlayer();
+  if (mode === 'host') drawQr();
+  if (mode === 'beamer') drawQr();
+}
+function topBar(t, r){ return '<div class="bar"><div><b>' + t + '</b><span class="mut small">' + (r||'') + '</span></div></div>'; }
+
+// ------------------------------------------------------------------ Start / Beitritt
+function vHome(){
+  return '<main><h1>Die Versammlung</h1><p class="mut">Lüneburger Konvent · Rollenspiel zu Kants »Zum ewigen Frieden«</p>' +
+  '<div class="card"><h2>Mitspielen</h2><p class="small mut">Raumcode von der Spielleitung eingeben oder den QR-Code scannen. Ein Konto ist nicht nötig.</p>' +
+  '<input class="code" id="rc" inputmode="numeric" maxlength="4" placeholder="0000" value="' + esc(q.get('r')||'') + '"><div style="height:8px"></div>' +
+  '<button class="big" onclick="goJoin()">Weiter</button></div>' +
+  '<div class="card"><h2>Spielleitung</h2><p class="small mut">Neues Spiel anlegen. Du bekommst einen Raumcode und einen QR-Code für die Gruppe.</p>' +
+  '<button class="big sec" onclick="newGame()">Neues Spiel anlegen</button></div>' +
+  (err ? '<p class="err">' + esc(err) + '</p>' : '') + '</main>';
+}
+function goJoin(){ const c = $('#rc').value.trim(); if (!/^\d{4}$/.test(c)){ err = 'Der Code hat 4 Ziffern.'; return render(); } room = c; mode = 'join'; err = ''; render(); }
+function vJoin(){
+  return '<main><h1>Raum ' + esc(room || q.get('r')) + '</h1><p class="mut">Wie sollen dich die anderen nennen? Vorname reicht.</p>' +
+  '<div class="card"><input id="nm" maxlength="24" placeholder="Dein Name" autocomplete="off"><div style="height:8px"></div><button class="big" onclick="doJoin()">Beitreten</button>' +
+  (err ? '<p class="err">' + esc(err) + '</p>' : '') + '</div></main>';
+}
+async function doJoin(){
+  const code = room || q.get('r');
+  try { const j = await api('/api/join', {room: code, name: $('#nm').value}); room = code; token = j.token; LS.set('vh_p_' + room, token); LS.set('vh_last', room); mode = 'player'; err = ''; history.replaceState(null,'','/?player=1'); connect(); load(); }
+  catch(e){ err = e.message; render(); }
+}
+async function newGame(){
+  try { const j = await api('/api/create', {}); room = j.code; hostTok = j.hostToken; LS.set('vh_host', JSON.stringify(j)); mode = 'host'; history.replaceState(null,'','/?host'); info = await api('/api/info'); connect(); load(); }
+  catch(e){ err = e.message; render(); }
+}
+
+// ------------------------------------------------------------------ Spielerhandy
+function cls(me){ return me.kind === 'school' ? 's' + me.school : 'sN'; }
+function vPlayer(){
+  if (!S) return '<main><p class="mut">Lade …</p></main>';
+  const me = S.me, ph = S.phase;
+  let h = '<div class="bar"><div><b>' + esc(me.name) + '</b><span class="mut small">Raum ' + S.code + '</span></div></div><main>';
+  if (!S.started) {
+    h += '<h1>Du bist dabei.</h1><p>Warte, bis die Spielleitung startet. Danach bekommst du hier deine Rolle.</p><div class="card"><h3 style="margin-top:0">Schon da (' + S.count + ')</h3><div class="pl">' + S.names.map(n => '<span>' + esc(n) + '</span>').join('') + '</div></div></main>';
+    return h;
+  }
+  h += '<div class="card"><div class="row" style="justify-content:space-between"><div style="flex:3"><span class="mut small">' + esc(ph.title) + ' · Schritt ' + (S.pi+1) + '/' + S.total + '</span></div><div style="flex:1;text-align:right">' + timerHtml() + '</div></div></div>';
+  h += '<div class="tabs"><button class="' + (tab==='now'?'on':'') + '" onclick="tab=\'now\';render()">Jetzt</button><button class="' + (tab==='role'?'on':'') + '" onclick="tab=\'role\';render()">Meine Rolle</button><button class="' + (tab==='arg'?'on':'') + '" onclick="tab=\'arg\';render()">' + (me.kind==='school'?'Argumente':'Mein Wert') + '</button></div>';
+  h += tab === 'now' ? pNow() : tab === 'role' ? pRole() : pArg();
+  return h + '</main>';
+}
+function pRole(){
+  const me = S.me; let h = '';
+  if (me.kind === 'school') h += '<div class="band s' + me.school + '"></div>';
+  h += '<div class="card"><h2>' + esc(me.fig.name) + '</h2><p class="mut small">' + esc(me.fig.sub) + '</p><p>' + esc(me.fig.bio) + '</p></div>';
+  if (me.kind === 'school') h += '<div class="card"><span class="tag s' + me.school + '">' + me.schoolName + ' · ' + me.band + '</span><p><b>Dein Auftrag:</b> ' + esc(me.auftrag) + '</p><p class="quote">' + esc(me.opener) + '</p><p class="small mut">Zeige deine Karte niemandem. Du sagst nicht, welche Schule du bist, sondern argumentierst mit ihren Prinzipien.</p></div>';
+  else h += '<div class="card"><span class="tag sN">' + (me.nk==='phil'?'Philosoph':'Delegierte/r') + ' · neutral</span><p>Du gehörst keiner Schule an und entscheidest am Ende mit.</p></div>';
+  if (me.route) h += '<div class="card"><h3 style="margin-top:0">Deine Tische</h3><p>' + me.route.map((t,i) => 'Runde ' + (i+1) + ': <b>Tisch ' + t + '</b>').join(' · ') + '</p></div>';
+  return h;
+}
+function pArg(){
+  const me = S.me;
+  if (me.kind === 'school') return '<div class="card"><h3 style="margin-top:0">Beschluss 1 · ' + esc(S.topic.b1.kurz) + '</h3><p>Deine Schule stimmt: <b>' + (me.win[0]?'JA':'NEIN') + '</b></p><p><b>' + esc(me.b1[0]) + '</b></p><p>' + esc(me.b1[1]) + '</p></div>' +
+    '<div class="card"><h3 style="margin-top:0">Beschluss 2 · ' + esc(S.topic.b2.kurz) + '</h3><p>Deine Schule stimmt: <b>' + (me.win[1]?'JA':'NEIN') + '</b></p><p><b>' + esc(me.b2[0]) + '</b></p><p>' + esc(me.b2[1]) + '</p></div>' + kantCard();
+  let h = '<div class="card"><h3 style="margin-top:0">Dein Leitwert: ' + esc(me.value||'') + '</h3><p>' + esc(me.valueQ) + '</p></div>';
+  if (me.philMinute) h += '<div class="card"><h3 style="margin-top:0">Deine Minute</h3><p><b>' + esc(me.philMinute[0]) + '</b></p><p>' + esc(me.philMinute[1]) + '</p></div>';
+  return h + '<div class="card"><h3 style="margin-top:0">Fragen an die Schulen</h3><p>Gilt das für alle? · Wer trägt die Kosten? · Wer setzt es durch, wenn es ernst wird? · Wie viele Menschen betrifft es?</p></div>' + kantCard();
+}
+function kantCard(){
+  const k = S.me.kantCard; if (!k) return '<p class="small mut">Mit drei Stempeln bekommst du eine Kant-Argumentkarte.</p>';
+  return '<div class="card"><span class="tag sK">Kant-Argumentkarte</span><p class="small mut">Du darfst sie in der Debatte einsetzen, auch gegen die Kantianer.</p><p><b>' + esc(k.b1[0]) + '</b> ' + esc(k.b1[1]) + '</p><p><b>' + esc(k.b2[0]) + '</b> ' + esc(k.b2[1]) + '</p></div>';
+}
+function pNow(){
+  const me = S.me, ph = S.phase, T = S.topic; let h = '';
+  const k = ph.key;
+  if (k === 'arrive') h = '<div class="card"><h2>Rolle lesen</h2><p>Öffne den Tab <b>Meine Rolle</b> und lies dein Profil. Zeig deine Karte niemandem.</p></div>' + (S.nextTitle ? '<p class="mut small">Als Nächstes: ' + esc(S.nextTitle) + '</p>' : '');
+  else if (k === 'round' && S.table) {
+    const t = S.table;
+    h = '<div class="card"><h2>Geh zu Tisch ' + t.t + '</h2><p><b>' + esc(t.station.name) + '</b></p><p class="mut">Frage für deinen Stempel: ' + esc(t.station.frage) + '</p>' +
+      '<button class="big" ' + (me.stampedNow ? 'disabled' : '') + ' onclick="act({a:\'stamp\'})">' + (me.stampedNow ? 'Stempel erhalten ✓' : 'Stempel erhalten') + '</button><p class="small mut">Stempel gesamt: ' + me.stamps + '/3' + (me.stamps >= 3 ? ' – Kant-Argumentkarte freigeschaltet (Tab »' + (me.kind==='school'?'Argumente':'Mein Wert') + '«)' : '') + '</p></div>' +
+      '<div class="card"><h3 style="margin-top:0">Am Tisch sitzen</h3>' + (t.mates.length ? t.mates.map(m => '<p><b>' + esc(m.fig) + '</b> <span class="mut small">(' + esc(m.name) + ')</span></p>').join('') : '<p class="mut">Noch niemand sonst.</p>') + '</div>' +
+      '<div class="card"><h3 style="margin-top:0">Ablauf am Tisch</h3>' + ['Alle stellen sich kurz in ihrer Figur vor.','Minutenpitch jedes Schulmitglieds.','Die Neutralen stellen Fragen, die Schulen antworten.','Jede Person nennt einen Satz zur Station.'].map((x,i) => '<p>' + (i+1) + '. ' + x + '</p>').join('') + '<p class="small mut">Marken werden erst im Plenarsaal vergeben.</p></div>';
+  }
+  else if (k === 'einzug') h = '<div class="card"><h2>Einzug in den Plenarsaal</h2><p>Setzt euch auf den Platz, den die Spielleitung euch nennt. Jede Schule argumentiert nur mit ihren eigenen Prinzipien.</p></div>';
+  else if (k === 'debate') {
+    const b = k && ph.n === 1 ? T.b1 : T.b2, a = ph.n === 1 ? me.b1 : me.b2;
+    h = '<div class="card"><h2>Antrag ' + ph.n + ': ' + esc(b.kurz) + '</h2><p>' + esc(b.antrag) + '</p><p class="mut small"><b>Ausgangslage:</b> ' + esc(b.lage) + '</p></div>';
+    if (me.kind === 'school') h += '<div class="card"><span class="tag s' + me.school + '">Dein Argument</span><p><b>' + esc(a[0]) + '</b></p><p>' + esc(a[1]) + '</p></div>';
+    else h += '<div class="card"><h3 style="margin-top:0">Dein Wert: ' + esc(me.value) + '</h3><p>' + esc(me.valueQ) + '</p><p class="small mut">Stelle Fragen. Wer überzeugt dich?</p></div>';
+  }
+  else if (k === 'marken') {
+    if (!me.canMark) h = '<div class="card"><h2>Marken</h2><p>' + (me.kind==='school' ? 'Die Neutralen vergeben jetzt Überzeugungsmarken. Beobachte, wer dich überzeugt hat.' : 'Philosophen vergeben keine Marken. Hör zu und mach dir ein Bild.') + '</p></div>';
+    else if (me.marksGiven) h = '<div class="card"><h2>Marken vergeben ✓</h2><p>Danke. Das Ergebnis erfährst du mit der Auszählung.</p></div>';
+    else { const d = draft.m || (draft.m = {K:0,T:0,U:0,R:0}), sum = SCH.reduce((a,s) => a + d[s], 0);
+      h = '<div class="card"><h2>Wen hat dich überzeugt?</h2><p class="small mut">Du hast zwei Marken. Beide auf eine Schule oder verteilt, wie du willst. Verdeckt.</p>' +
+      SCH.map(s => '<div class="step"><span class="tag s' + s + '" style="min-width:110px;text-align:center">' + SN[s] + '</span><b></b><button class="sec" onclick="mk(\'' + s + '\',-1)">–</button><span class="n">' + d[s] + '</span><button class="sec" onclick="mk(\'' + s + '\',1)">+</button></div>').join('') +
+      '<button class="big" ' + (sum < 1 ? 'disabled' : '') + ' onclick="act({a:\'marks\',marks:draft.m})">Marken abgeben (' + sum + '/2)</button></div>'; }
+  }
+  else if (k === 'vote') {
+    if (me.voted) h = '<div class="card"><h2>Stimme abgegeben ✓</h2><p>Deine Stimme ist geheim. Das Ergebnis kommt gleich.</p></div>';
+    else { const d = draft.v || (draft.v = {b1:null,b2:null});
+      const blk = (i, b) => '<h3>Beschluss ' + i + ': ' + esc(b.kurz) + '</h3><p class="small">' + esc(b.antrag) + '</p><div class="vote"><button class="j ' + (d['b'+i]===true?'on':'') + '" onclick="draft.v.b' + i + '=true;render()">Ja</button><button class="n ' + (d['b'+i]===false?'on':'') + '" onclick="draft.v.b' + i + '=false;render()">Nein</button></div>' +
+        (me.kind==='school' ? '<p class="small mut">Deine Schule stimmt: ' + (me.win[i-1] ? 'Ja' : 'Nein') + ' (du darfst abweichen, geheim)</p>' : '');
+      h = '<div class="card"><h2>Geheime Abstimmung</h2>' + blk(1,T.b1) + blk(2,T.b2) + '<button class="big" ' + (d.b1===null||d.b2===null ? 'disabled' : '') + ' onclick="act({a:\'vote\',b1:draft.v.b1,b2:draft.v.b2})">Stimme abgeben</button><p class="small mut">Endgültig, nicht änderbar.</p></div>'; }
+  }
+  else if (k === 'notstand') h = notHtml(S.notstand);
+  else if (k === 'result') h = resHtml(S.results, me);
+  else if (k === 'free') h = '<div class="card"><h2>Freie Diskussion</h2><p>Alle legen die Rollen ab und reden als sie selbst. Was haltet ihr von den Beschlüssen? Wäre die Welt mit ihnen besser?</p></div>' + (S.notstand ? notHtml(S.notstand) : '') + (S.results ? resHtml(S.results, me) : '');
+  else if (k === 'end') h = '<div class="card"><h2>Danke fürs Mitspielen</h2><p>Das Spiel ist zu Ende.</p></div>' + (S.results ? resHtml(S.results, me) : '');
+  return h || '<div class="card"><p>Warte auf die Spielleitung.</p></div>';
+}
+function notHtml(n){ return '<div class="card" style="border-color:var(--bad)"><span class="tag sR">' + esc(n.titel) + '</span><p style="margin-top:10px">' + esc(n.text) + '</p><p class="mut small">' + esc(n.ablauf) + '</p><p class="small"><b>' + esc(n.hinweis) + '</b></p></div>'; }
+function resBar(r){ const t = r.ja + r.nein || 1; return '<div class="res"><i style="width:' + (100*r.ja/t) + '%;background:var(--ok)">' + (r.ja ? 'Ja ' + r.ja : '') + '</i><i style="width:' + (100*r.nein/t) + '%;background:var(--bad)">' + (r.nein ? 'Nein ' + r.nein : '') + '</i></div>'; }
+function resHtml(R, me){
+  if (!R) return '';
+  const verd = a => a === true ? 'angenommen' : a === false ? 'abgelehnt' : 'Gleichstand – die Spielleitung entscheidet';
+  let h = '<div class="card"><h2>Ergebnis</h2><h3>Beschluss 1: ' + esc(S.topic.b1.kurz) + '</h3>' + resBar(R.b1) + '<p><b>' + verd(R.b1.angenommen) + '</b></p><h3>Beschluss 2: ' + esc(S.topic.b2.kurz) + '</h3>' + resBar(R.b2) + '<p><b>' + verd(R.b2.angenommen) + '</b></p></div>';
+  if (R.sieger) h += '<div class="card" style="text-align:center"><p class="mut small">Schulsieg</p><h2 class="big-b"><span class="tag s' + R.sieger + '" style="font-size:inherit;padding:6px 20px">' + SN[R.sieger] + '</span></h2>' + (me && me.school === R.sieger ? '<p><b>Das ist deine Schule!</b></p>' : '') + '</div>';
+  const ms = SCH.map(s => '<span class="tag s' + s + '">' + SN[s] + ': ' + R.marken[s] + '</span>').join(' ');
+  h += '<div class="card"><h3 style="margin-top:0">Überzeugungsmarken</h3><p>' + ms + '</p>' + (R.ueberzeugung.length ? '<p>Überzeugungssieg: <b>' + R.ueberzeugung.map(s => SN[s]).join(' und ') + '</b></p>' : '') + '</div>';
+  return h;
+}
+function mk(s, d){ const m = draft.m, sum = SCH.reduce((a,x) => a + m[x], 0); if (d > 0 && sum >= 2) return; if (d < 0 && m[s] <= 0) return; m[s] += d; render(); }
+async function act(o){ try { await api('/api/act', Object.assign({room, token}, o)); draft = {}; err = ''; await load(); } catch(e){ alert(e.message); } }
+
+// ------------------------------------------------------------------ Spielleitung
+function joinUrl(){
+  let base = location.origin;
+  if (/^(localhost|127\.|\[::1\])/.test(location.hostname) && info && info.ips.length) base = 'http://' + (draft.ip || info.ips[0]) + ':' + info.port;
+  return base + '/?r=' + room;
+}
+function drawQr(){ const e = $('#qr'); if (e) e.innerHTML = window.qrSvg(joinUrl(), mode === 'beamer' ? 360 : 220); }
+function hostOnly(){ return hostTok; }
+async function hostAct(o){ try { await api('/api/host', Object.assign({room, hostToken: hostTok}, o)); err = ''; } catch(e){ alert(e.message); } }
+function vHost(){
+  if (!S) return '<main><p class="mut">Lade …</p></main>';
+  let h = '<div class="bar"><div><b>Spielleitung</b><span class="mut small">Raum ' + room + '</span></div></div><main>';
+  const ph = S.phase;
+  if (!S.started) {
+    const ips = info ? info.ips : [];
+    h += '<div class="card" style="text-align:center"><p class="mut">Raumcode</p><div class="codebig">' + room + '</div><div style="margin:14px 0"><span class="qr" id="qr"></span></div>' +
+      '<p class="small mut">Gruppe scannt den QR-Code oder öffnet:<br><b>' + esc(joinUrl()) + '</b></p>' +
+      (ips.length > 1 ? '<p class="small">Netzwerk: <select id="ip" onchange="draft.ip=this.value;render()">' + ips.map(i => '<option ' + (i===draft.ip?'selected':'') + '>' + i + '</option>').join('') + '</select></p>' : '') +
+      (/^(localhost|127\.)/.test(location.hostname) && !ips.length ? '<p class="err small">Keine Netzwerkadresse gefunden. Laptop ins WLAN oder Hotspot bringen.</p>' : '') + '</div>';
+    h += '<div class="card"><h3 style="margin-top:0">Dabei (' + S.count + ')</h3><div class="pl">' + (S.players||[]).map(p => '<span class="' + (p.online?'':'off') + '" onclick="if(confirm(\'' + esc(p.name) + ' entfernen?\'))hostAct({a:\'kick\',id:\'' + p.id + '\'})">' + esc(p.name) + '</span>').join('') + '</div><p class="small mut">Name antippen entfernt eine Person. Mindestens 6 nötig, ideal 12–30.</p></div>';
+    h += '<div class="card"><h3 style="margin-top:0">Einstellungen</h3><label class="small mut">Version</label><select id="ver">' + ['60','90','120','160','220'].map(v => '<option value="' + v + '"' + (v==='120'?' selected':'') + '>' + v + ' Minuten</option>').join('') + '</select><div style="height:8px"></div>' +
+      '<label class="small mut">Thema</label><select id="top"><option value="heere">Stehende Heere und internationales Gericht</option></select><div style="height:8px"></div>' +
+      '<label class="row" style="gap:10px"><input type="checkbox" id="not" style="width:auto;flex:none" onchange="draft.not=this.checked" ' + (draft.not!==false?'checked':'') + '> <span>Notstand (Eilmeldung) einbauen</span></label><div style="height:12px"></div>' +
+      '<button class="big" ' + (S.count < 6 ? 'disabled' : '') + ' onclick="hostAct({a:\'start\',version:$(\'#ver\').value,topic:$(\'#top\').value,notstand:$(\'#not\').checked})">Rollen verteilen und starten</button></div>';
+    h += '<div class="card"><p class="small">Beamer-Ansicht (für die Leinwand): <a href="/?beamer=' + room + '&h=' + hostTok + '" target="_blank">öffnen</a></p></div>';
+    return h + (err ? '<p class="err">' + esc(err) + '</p>' : '') + '</main>';
+  }
+  h += '<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><span class="mut small">Schritt ' + (S.pi+1) + '/' + S.total + '</span><h2 style="margin:0">' + esc(ph.title) + '</h2></div>' + timerHtml() + '</div>' +
+    '<div class="row" style="margin-top:12px"><button class="sec" onclick="hostAct({a:\'prev\'})">‹ Zurück</button><button class="sec" onclick="hostAct({a:\'extend\',sec:60})">+1 min</button><button class="sec" onclick="hostAct({a:\'' + (S.paused?'resume':'pause') + '\'})">' + (S.paused?'Weiter ▶':'Pause ⏸') + '</button></div>' +
+    '<div style="height:8px"></div><button class="big" ' + (S.pi >= S.total-1 ? 'disabled' : '') + ' onclick="hostAct({a:\'next\'})">Nächster Schritt: ' + esc(S.nextTitle||'–') + ' ›</button></div>';
+  h += hostPhase();
+  h += '<h3>Ablauf</h3><div class="card" style="padding:6px">' + S.phases.map((p,i) => '<div class="ph ' + (i===S.pi?'cur':i<S.pi?'done':'') + '" onclick="if(confirm(\'Zu „' + esc(p.title) + '“ springen?\'))hostAct({a:\'goto\',i:' + i + '})"><span>' + (i+1) + '</span><span style="flex:1">' + esc(p.title) + '</span><span class="small">' + (p.min ? p.min + ' min' : '') + '</span></div>').join('') + '</div>';
+  h += '<h3>Spielende</h3><div class="card"><table><tr><th>Name</th><th>Figur</th><th>Rolle</th></tr>' + S.players.map(p => '<tr><td>' + esc(p.name) + (p.online?'':' <span class="mut small">(offline)</span>') + '</td><td>' + esc(p.fig||'') + '</td><td>' + (p.kind==='school' ? '<span class="tag s' + p.school + '">' + SN[p.school] + '</span>' : '<span class="tag sN">' + (p.nk==='phil'?'Philosoph':'Delegierte/r') + '</span>') + '</td></tr>').join('') + '</table><p class="small mut">Nur für dich. Nicht auf die Leinwand zeigen.</p></div>';
+  h += '<div class="card"><p class="small">Beamer-Ansicht: <a href="/?beamer=' + room + '&h=' + hostTok + '" target="_blank">öffnen</a> · Spielende, die das Handy neu laden, steigen automatisch wieder ein.</p><button class="sec" onclick="if(confirm(\'Alles zurücksetzen? Rollen werden neu verteilt.\'))hostAct({a:\'reset\'})">Zurück zur Lobby</button></div>';
+  return h + '</main>';
+}
+function hostPhase(){
+  const ph = S.phase, k = ph.key; let h = '';
+  const n = S.players.length;
+  if (k === 'round' && S.tables) h = '<div class="card"><h3 style="margin-top:0">Tische dieser Runde</h3><table>' + S.tables.map(t => '<tr><td><b>Tisch ' + t.t + '</b></td><td>' + esc(t.station.name) + '<br><span class="small mut">' + t.schools.map(s => SN[s]).join(' + ') + ' + Neutrale</span></td><td class="small">' + t.people.map(esc).join('<br>') + '</td></tr>').join('') + '</table><p class="small mut">Die Handys der Spielenden zeigen ihnen ihren Tisch.</p></div>';
+  else if (k === 'debate') { const b = ph.n === 1 ? S.topic.b1 : S.topic.b2; h = '<div class="card"><h3 style="margin-top:0">Zum Vorlesen</h3><p class="quote">Antrag ' + ph.n + ': ' + esc(b.antrag) + '</p><p class="small mut">' + esc(b.lage) + '</p></div>'; }
+  else if (k === 'marken') h = '<div class="card"><p>Marken abgegeben: <b>' + S.players.filter(p => p.marksGiven).length + ' / ' + S.eligibleMarks + '</b> Delegierte</p><p class="small mut">Philosophen vergeben keine Marken. Stimmen mit den Mehrheiten siehst du erst im Ergebnis.</p></div>';
+  else if (k === 'vote') h = '<div class="card"><p>Abgestimmt: <b>' + S.players.filter(p => p.voted).length + ' / ' + n + '</b></p><div class="pl">' + S.players.map(p => '<span class="' + (p.voted ? '' : 'off') + '">' + (p.voted ? '✓ ' : '') + esc(p.name) + '</span>').join('') + '</div><p class="small mut">Wer abgestimmt hat, ist sichtbar. Wie, bleibt geheim.</p></div>';
+  else if (k === 'notstand') h = notHtml(S.notstand) + '<div class="card"><p class="small">Während die Eilmeldung diskutiert wird, zählt die App. Weiter zum Ergebnis, wenn ihr bereit seid.</p></div>';
+  else if (k === 'result' && S.results) {
+    const R = S.results; h = resHtml(R, null);
+    if (R.b1.angenommen === null) h += '<div class="card"><p><b>Gleichstand bei Beschluss 1.</b></p><div class="row"><button onclick="hostAct({a:\'tie\',k:1,val:true})">Angenommen</button><button class="sec" onclick="hostAct({a:\'tie\',k:1,val:false})">Abgelehnt</button></div></div>';
+    if (R.b2.angenommen === null) h += '<div class="card"><p><b>Gleichstand bei Beschluss 2.</b></p><div class="row"><button onclick="hostAct({a:\'tie\',k:2,val:true})">Angenommen</button><button class="sec" onclick="hostAct({a:\'tie\',k:2,val:false})">Abgelehnt</button></div></div>';
+  }
+  else if (k === 'free' && S.notstand) h = notHtml(S.notstand);
+  return h;
+}
+// ------------------------------------------------------------------ Beamer
+function vBeamer(){
+  if (!S) return '<main><p>Lade …</p></main>';
+  if (!S.started) return '<main style="text-align:center"><h1 class="big-b">Die Versammlung</h1><p class="mut">Scannt den QR-Code oder geht auf</p><p><b>' + esc(joinUrl()) + '</b></p><div class="qr" id="qr"></div><p class="mut">Raumcode</p><div class="codebig" style="font-size:90px">' + room + '</div><h3>Schon da (' + S.count + ')</h3><div class="pl" style="justify-content:center">' + (S.players||[]).map(p => '<span>' + esc(p.name) + '</span>').join('') + '</div></main>';
+  const ph = S.phase, k = ph.key; let h = '<main><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h1 class="big-b">' + esc(ph.title) + '</h1>' + timerHtml() + '</div>';
+  if (k === 'round' && S.tables) h += '<table>' + S.tables.map(t => '<tr><td><b>Tisch ' + t.t + '</b></td><td>' + esc(t.station.name) + '</td><td>' + esc(t.station.frage) + '</td></tr>').join('') + '</table>';
+  else if (k === 'debate') { const b = ph.n === 1 ? S.topic.b1 : S.topic.b2; h += '<p class="quote big-b" style="font-size:1.3em">' + esc(b.antrag) + '</p><p class="mut">' + esc(b.lage) + '</p>'; }
+  else if (k === 'vote') h += '<p class="big-b">Abgestimmt: ' + S.players.filter(p => p.voted).length + ' / ' + S.players.length + '</p>';
+  else if (k === 'marken') h += '<p class="big-b">Marken: ' + S.players.filter(p => p.marksGiven).length + ' / ' + S.eligibleMarks + '</p>';
+  else if (k === 'notstand') h += notHtml(S.notstand);
+  else if (k === 'result' && S.results) h += resHtml(S.results, null);
+  else if (k === 'free') h += '<p class="big-b">Alle Rollen sind abgelegt. Diskutiert frei.</p>';
+  return h + '</main>';
+}
+
+// ------------------------------------------------------------------ Start
+(async function init(){
+  try { info = await api('/api/info'); } catch(e){}
+  if (mode === 'beamer') { room = q.get('beamer'); hostTok = q.get('h'); connect(); return load(); }
+  if (mode === 'host') {
+    let s = null; try { s = JSON.parse(LS.get('vh_host')); } catch(e){}
+    if (s) { room = s.code; hostTok = s.hostToken; connect(); return load(); }
+    mode = 'home';
+  }
+  if (mode === 'player') { room = LS.get('vh_last'); token = room && LS.get('vh_p_' + room); if (token) { connect(); return load(); } mode = 'home'; }
+  if (mode === 'join') { room = q.get('r'); const t = LS.get('vh_p_' + room); if (t) { token = t; mode = 'player'; history.replaceState(null,'','/?player=1'); connect(); return load(); } }
+  render();
+})();
+</script>
+</body>
+</html>

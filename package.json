@@ -1,0 +1,9 @@
+{
+  "name": "die-versammlung",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mehrspieler-Rollenspiel zu Kants Zum ewigen Frieden",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
